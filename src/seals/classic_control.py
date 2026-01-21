@@ -80,3 +80,17 @@ def mountain_car(*args, **kwargs):
     env = util.ObsCastWrapper(env, dtype=np.float32)
     env = util.AbsorbAfterDoneWrapper(env)
     return env
+
+def mountain_car_continuous(*args, **kwargs):
+    """Fixed-length variant of MountainCarContinuous-v0.
+
+    In the event of early episode completion (i.e., the car reaches the
+    goal), we enter an absorbing state that repeats the final observation
+    and returns reward 0.
+
+    Done is always returned on timestep 200 only.
+    """
+    env = gym.make("MountainCarContinuous-v0", *args, **kwargs)
+    env = util.ObsCastWrapper(env, dtype=np.float32)
+    env = util.AbsorbAfterDoneWrapper(env)
+    return env

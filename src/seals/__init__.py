@@ -27,6 +27,12 @@ gym.register(
     max_episode_steps=200,
 )
 
+gym.register(
+    id="seals/MountainCarContinuous-v0",
+    entry_point="seals.classic_control:mountain_car_continuous",
+    max_episode_steps=200,
+)
+
 # MuJoCo
 
 for env_base in ["Ant", "HalfCheetah", "Hopper", "Humanoid", "Swimmer", "Walker2d"]:
